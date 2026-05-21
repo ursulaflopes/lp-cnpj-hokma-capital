@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hokma Capital — Abra seu CNPJ em 1 dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0B1F3A;
+      --blue:   #1A4B8C;
+      --sky:    #2E7DD1;
+      --accent: #F5A623;
+      --gold:   #E8923A;
+      --white:  #FFFFFF;
+      --off:    #F4F7FB;
+      --muted:  #6B7A91;
+      --border: #D6E2F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--sky); }
+    nav a.cta-nav {
+      background: var(--sky);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    nav a.cta-nav:hover { background: var(--blue); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e5fa8 100%);
+      display: flex; align-items: center;
+      padding: 120px 5% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(46,125,209,0.35) 0%, transparent 70%);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      max-width: 1160px; margin: 0 auto; width: 100%;
+      position: relative;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,166,35,0.18);
+      border: 1px solid rgba(245,166,35,0.5);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.82rem; font-weight: 600;
+      margin-bottom: 22px;
+      letter-spacing: 0.3px;
+    }
+    .badge::before { content: '⚡'; }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      color: var(--white);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.78);
+      font-size: 1.12rem;
+      line-height: 1.7;
+      margin-bottom: 38px;
+      font-weight: 300;
+    }
+    .hero-sub strong { color: #fff; font-weight: 600; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--accent);
+      color: var(--navy);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,166,35,0.5); }
+    .hero-note {
+      margin-top: 14px;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.83rem;
+    }
+
+    /* Card flutuante hero */
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 36px;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card-title {
+      color: rgba(255,255,255,0.6);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .stat-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.78rem;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .divider-line {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      margin: 24px 0;
+    }
+    .check-list { list-style: none; }
+    .check-list li {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      padding: 7px 0;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .check-list li::before {
+      content: '✓';
+      color: #4ade80;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 90px 5%; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      color: var(--navy);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── DORES ── */
+    .dores-bg { background: var(--off); }
+    .dores-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 52px;
+    }
+    .dor-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .dor-card:hover {
+      border-color: var(--sky);
+      box-shadow: 0 8px 32px rgba(46,125,209,0.1);
+    }
+    .dor-icon { font-size: 1.8rem; margin-bottom: 14px; }
+    .dor-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .dor-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── BENEFÍCIOS ── */
+    .beneficios-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: center; margin-top: 52px;
+    }
+    .benefit-list { list-style: none; }
+    .benefit-item {
+      display: flex; gap: 18px;
+      margin-bottom: 32px;
+    }
+    .benefit-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .benefit-item h3 {
+      font-weight: 600; font-size: 1rem;
+      margin-bottom: 6px; color: var(--navy);
+    }
+    .benefit-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .beneficios-visual {
+      background: linear-gradient(145deg, var(--navy), var(--blue));
+      border-radius: 20px;
+      padding: 44px 36px;
+      color: #fff;
+    }
+    .price-tag {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .price-tag span { font-size: 1.4rem; vertical-align: super; }
+    .price-desc { color: rgba(255,255,255,0.65); font-size: 0.88rem; margin-top: 6px; margin-bottom: 28px; }
+    .price-includes { list-style: none; }
+    .price-includes li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .price-includes li:last-child { border-bottom: none; }
+    .price-includes li::before { content: '✓'; color: #4ade80; font-weight: 700; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent);
+      color: var(--navy);
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-weight: 700; font-size: 0.95rem;
+      text-decoration: none;
+      margin-top: 28px;
+      transition: opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ── COMO FUNCIONA ── */
+    .como-bg { background: var(--off); }
+    .steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 24px; margin-top: 52px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px; left: 10%; right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--sky), var(--accent));
+      z-index: 0;
+    }
+    .step {
+      text-align: center;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin: 0 auto 20px;
+      border: 3px solid var(--sky);
+    }
+    .step h3 {
+      font-weight: 600; font-size: 0.95rem;
+      margin-bottom: 8px; color: var(--navy);
+    }
+    .step p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+
+    /* ── DEPOIMENTOS ── */
+    .depo-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 52px;
+    }
+    .depo-card {
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .stars { color: var(--accent); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .depo-text {
+      color: var(--navy);
+      font-size: 0.93rem; line-height: 1.7;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .depo-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .depo-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky), var(--navy));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: 0.9rem;
+    }
+    .depo-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+    .depo-role { color: var(--muted); font-size: 0.78rem; }
+
+    /* ── FAQ ── */
+    .faq-bg { background: var(--off); }
+    .faq-list { margin-top: 48px; max-width: 760px; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+    .faq-q {
+      font-weight: 600; font-size: 1rem;
+      color: var(--navy);
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px;
+    }
+    .faq-q::after {
+      content: '+';
+      font-size: 1.4rem; color: var(--sky);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a {
+      color: var(--muted);
+      font-size: 0.93rem; line-height: 1.7;
+      margin-top: 12px;
+      display: none;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── CTA FINAL ── */
+    .cta-final {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      text-align: center;
+      padding: 100px 5%;
+    }
+    .cta-final h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+    .cta-final p {
+      color: rgba(255,255,255,0.7);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+    }
+    .btn-cta-big {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--accent);
+      color: var(--navy);
+      padding: 18px 40px;
+      border-radius: 10px;
+      font-weight: 700; font-size: 1.08rem;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(245,166,35,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-cta-big:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(245,166,35,0.55); }
+    .cta-final-note { margin-top: 16px; color: rgba(255,255,255,0.45); font-size: 0.83rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      text-align: center;
+      padding: 28px 5%;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+    }
+    footer strong { color: rgba(255,255,255,0.6); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid, .beneficios-grid { grid-template-columns: 1fr; }
+      .dores-grid, .depo-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .steps::before { display: none; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .steps { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMAÇÕES ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Hokma <span>Capital</span></div>
+  <a class="cta-nav" href="https://wa.me/5511974901151?text=Ol%C3%A1!%20Quero%20abrir%20meu%20CNPJ" target="_blank">Falar no WhatsApp</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="fade-in">
+      <div class="badge">Para profissionais de tecnologia</div>
+      <h1>Abra seu CNPJ em <em>1 dia</em> — sem burocracia, sem enrolação</h1>
+      <p class="hero-sub">
+        Você é dev, designer, freelancer ou consultor de TI? <strong>Fatura como PF e paga mais imposto do que deveria.</strong> A Hokma Capital abre seu CNPJ no Simples Nacional em até 1 dia útil — em qualquer lugar do Brasil.
+      </p>
+      <a class="btn-primary" href="https://wa.me/5511974901151?text=Ol%C3%A1!%20Quero%20abrir%20meu%20CNPJ" target="_blank">
+        💬 Quero abrir meu CNPJ agora
+      </a>
+      <p class="hero-note">✓ Sem taxa oculta &nbsp;·&nbsp; ✓ 100% online &nbsp;·&nbsp; ✓ Suporte incluso</p>
+    </div>
+    <div class="hero-card fade-in" style="transition-delay:0.2s">
+      <div class="hero-card-title">Por que vale a pena?</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num">1</span>
+          <div class="stat-label">Dia para abrir</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">R$297</span>
+          <div class="stat-label">Pacote completo</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">~30%</span>
+          <div class="stat-label">Economia em impostos</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">100%</span>
+          <div class="stat-label">Online, todo Brasil</div>
+        </div>
+      </div>
+      <hr class="divider-line">
+      <ul class="check-list">
+        <li>Abertura + contabilidade + suporte</li>
+        <li>Simples Nacional (regime ideal para TI)</li>
+        <li>Migração de MEI sem complicação</li>
+        <li>Feito por contadora e profissional de TI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DORES -->
+<section class="dores-bg">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Você se identifica?</div>
+      <h2 class="section-title">Problemas que estão te custando dinheiro agora</h2>
+      <p class="section-sub">Todo profissional de tecnologia passa por isso — mas a maioria não sabe o quanto está perdendo.</p>
+    </div>
+    <div class="dores-grid">
+      <div class="dor-card fade-in">
+        <div class="dor-icon">😓</div>
+        <h3>Pagando imposto de PF como se fosse empregado</h3>
+        <p>Freelancer tributado na tabela progressiva do IR pode pagar até 27,5% de imposto. No Simples Nacional pode ser menos de 6%.</p>
+      </div>
+      <div class="dor-card fade-in" style="transition-delay:0.1s">
+        <div class="dor-icon">🚫</div>
+        <h3>Perdendo clientes que só contratam PJ</h3>
+        <p>Grandes empresas e startups exigem nota fiscal. Sem CNPJ, você fica fora de projetos melhores e mais bem pagos.</p>
+      </div>
+      <div class="dor-card fade-in" style="transition-delay:0.2s">
+        <div class="dor-icon">🐌</div>
+        <h3>MEI com limite de faturamento te travando</h3>
+        <p>O MEI tem teto de R$81 mil/ano. Se você está crescendo, está na hora de migrar para uma estrutura mais robusta.</p>
+      </div>
+      <div class="dor-card fade-in">
+        <div class="dor-icon">😰</div>
+        <h3>Medo da burocracia e do processo</h3>
+        <p>Junta Comercial, alvará, CNAE… parece complicado. Mas com quem entende de TI e contabilidade, é simples.</p>
+      </div>
+      <div class="dor-card fade-in" style="transition-delay:0.1s">
+        <div class="dor-icon">🤷</div>
+        <h3>Não sabe qual regime tributário escolher</h3>
+        <p>Simples Nacional, Lucro Presumido, Lucro Real — qual é o melhor para o seu caso? A gente te orienta sem custo extra.</p>
+      </div>
+      <div class="dor-card fade-in" style="transition-delay:0.2s">
+        <div class="dor-icon">💸</div>
+        <h3>Contratou alguém que não entende de tecnologia</h3>
+        <p>Contador genérico escolheu o CNAE errado e você paga mais imposto do que deveria. Isso é mais comum do que parece.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS + PREÇO -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">A solução</div>
+      <h2 class="section-title">Tudo que você precisa, num só lugar</h2>
+      <p class="section-sub">A Hokma Capital é especialista em TI. Abrimos, organizamos e cuidamos da sua empresa do início ao fim.</p>
+    </div>
+    <div class="beneficios-grid">
+      <ul class="benefit-list fade-in">
+        <li class="benefit-item">
+          <div class="benefit-icon">⚡</div>
+          <div>
+            <h3>Abertura em 1 dia útil — em qualquer estado</h3>
+            <p>Processo 100% digital. Enviamos todos os documentos e cuidamos de tudo junto à Junta Comercial e Receita Federal.</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <div class="benefit-icon">🧮</div>
+          <div>
+            <h3>Contabilidade mensal sem surpresas</h3>
+            <p>Emissão de notas, guias de imposto, pró-labore e relatórios claros. Você cuida do código, a gente cuida dos números.</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <div class="benefit-icon">🎯</div>
+          <div>
+            <h3>CNAE correto para profissionais de TI</h3>
+            <p>Escolhemos o código de atividade certo para o seu serviço — seja desenvolvimento, consultoria, design ou infraestrutura.</p>
+          </div>
+        </li>
+        <li class="benefit-item">
+          <div class="benefit-icon">🛡️</div>
+          <div>
+            <h3>Suporte contínuo via WhatsApp</h3>
+            <p>Dúvidas surgem. Nossa equipe — formada por contadora e profissional de TI — responde de verdade, sem enrolação.</p>
+          </div>
+        </li>
+      </ul>
+      <div class="beneficios-visual fade-in" style="transition-delay:0.15s">
+        <div style="color:rgba(255,255,255,0.55);font-size:0.78rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;">Pacote completo</div>
+        <div class="price-tag"><span>R$</span>297</div>
+        <div class="price-desc">Pagamento único · sem mensalidade no 1º mês</div>
+        <ul class="price-includes">
+          <li>Abertura do CNPJ (Junta + Receita Federal)</li>
+          <li>Escolha do regime tributário ideal</li>
+          <li>CNAE correto para TI</li>
+          <li>Alvará e demais registros</li>
+          <li>Migração de MEI (quando aplicável)</li>
+          <li>Contabilidade mensal inclusa no 1º mês</li>
+          <li>Suporte via WhatsApp incluso</li>
+        </ul>
+        <a class="btn-white" href="https://wa.me/5511974901151?text=Ol%C3%A1!%20Quero%20abrir%20meu%20CNPJ%20por%20R%24297" target="_blank">
+          💬 Quero começar agora
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como-bg">
+  <div class="container">
+    <div class="fade-in" style="text-align:center">
+      <div class="section-label">O processo</div>
+      <h2 class="section-title">Como funciona em 4 passos</h2>
+      <p class="section-sub" style="margin:0 auto">Simples, rápido e 100% online. Sem sair de casa, sem papelada.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step-num">1</div>
+        <h3>Fale com a gente</h3>
+        <p>Manda uma mensagem no WhatsApp. A gente entende o seu perfil e já orienta o melhor caminho.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.1s">
+        <div class="step-num">2</div>
+        <h3>Envie os documentos</h3>
+        <p>RG, CPF e comprovante de endereço — tudo por WhatsApp. Sem deslocamento, sem fila.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.2s">
+        <div class="step-num">3</div>
+        <h3>A gente cuida de tudo</h3>
+        <p>Fazemos o registro na Junta Comercial, Receita Federal, alvará e todos os cadastros necessários.</p>
+      </div>
+      <div class="step fade-in" style="transition-delay:0.3s">
+        <div class="step-num">4</div>
+        <h3>CNPJ ativo em 1 dia</h3>
+        <p>Você recebe o CNPJ ativo, pronto para emitir notas e faturar como PJ com segurança.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section>
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">O que dizem nossos clientes</div>
+      <h2 class="section-title">Profissionais de TI que já abriram com a gente</h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">"Estava travado como MEI há dois anos, não conseguia fechar contratos maiores. Em menos de 24h minha empresa estava aberta e no Simples Nacional. Impressionante."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">RM</div>
+          <div>
+            <div class="depo-name">Rafael M.</div>
+            <div class="depo-role">Desenvolvedor Full Stack · São Paulo/SP</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card fade-in" style="transition-delay:0.1s">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">"O diferencial é que eles entendem de TI. Não precisei explicar o que faço — eles já sabiam qual CNAE usar e qual regime era o ideal pro meu perfil de faturamento."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">AC</div>
+          <div>
+            <div class="depo-name">Ana C.</div>
+            <div class="depo-role">UX Designer · Recife/PE</div>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card fade-in" style="transition-delay:0.2s">
+        <div class="stars">★★★★★</div>
+        <p class="depo-text">"Paguei R$297 e economizei muito mais que isso logo no primeiro mês só de imposto. Atendimento via WhatsApp, rápido e sem burocracia. Recomendo muito."</p>
+        <div class="depo-author">
+          <div class="depo-avatar">LT</div>
+          <div>
+            <div class="depo-name">Lucas T.</div>
+            <div class="depo-role">Consultor de TI · Curitiba/PR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-bg">
+  <div class="container">
+    <div class="fade-in">
+      <div class="section-label">Perguntas frequentes</div>
+      <h2 class="section-title">Tirou todas as dúvidas?</h2>
+    </div>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-q">Consigo abrir em 1 dia mesmo estando fora de São Paulo?</div>
+        <div class="faq-a">Sim! O processo é 100% digital e atendemos profissionais em qualquer estado do Brasil. O prazo de 1 dia útil vale para todo o território nacional.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Tenho um MEI. Preciso fechar e abrir outro CNPJ?</div>
+        <div class="faq-a">Depende do seu caso. A migração de MEI para ME (Microempresa) é possível e pode ser feita sem encerrar a empresa anterior. Fale com a gente para analisarmos qual é o melhor caminho para você.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Qual regime tributário é melhor para quem trabalha com TI?</div>
+        <div class="faq-a">Na maioria dos casos, o Simples Nacional é o regime mais vantajoso para profissionais de tecnologia, com alíquotas que começam em torno de 6% dependendo do faturamento. Avaliamos o seu perfil antes de indicar o melhor caminho.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Preciso ter endereço comercial para abrir o CNPJ?</div>
+        <div class="faq-a">Não necessariamente. Em muitos municípios é possível registrar o CNPJ no endereço residencial para atividades de TI e serviços digitais. A gente verifica a legislação do seu município.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">O que está incluído no pacote de R$297?</div>
+        <div class="faq-a">Abertura completa (Junta Comercial + Receita Federal + alvará), escolha do CNAE correto, orientação sobre regime tributário, migração de MEI quando necessário, 1º mês de contabilidade e suporte via WhatsApp.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Como funciona a contabilidade mensal após a abertura?</div>
+        <div class="faq-a">Após o 1º mês incluso no pacote, você pode contratar a contabilidade mensal conosco. Cuidamos de tudo: emissão de notas, apuração de impostos, folha de pagamento e obrigações acessórias.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container">
+    <div class="fade-in">
+      <h2>Pronto para parar de pagar imposto à toa?</h2>
+      <p>Abra seu CNPJ hoje. Amanhã você já pode emitir nota fiscal e faturar como PJ.</p>
+      <a class="btn-cta-big" href="https://wa.me/5511974901151?text=Ol%C3%A1!%20Quero%20abrir%20meu%20CNPJ%20com%20a%20Hokma%20Capital" target="_blank">
+        💬 Falar com a Hokma Capital no WhatsApp
+      </a>
+      <p class="cta-final-note">R$297 · Pacote completo · 1 dia útil · Todo Brasil</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Hokma Capital</strong> — Abertura de CNPJ para profissionais de tecnologia<br>
+  © 2025 Hokma Capital. Todos os direitos reservados.
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/5511974901151?text=Ol%C3%A1!%20Quero%20abrir%20meu%20CNPJ" target="_blank" title="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Scroll animation
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
